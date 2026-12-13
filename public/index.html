@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaptaClientes · Encuentra negocios que necesitan web</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f1f4b'/><circle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='3'/><path d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span class="brand-mini">CaptaClientes</span>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="#0f1f4b"/><circle cx="14" cy="14" r="6" fill="none" stroke="white" stroke-width="3"/><path d="M19 19l6 6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <strong>CaptaClientes</strong>
+        <small>Prospección para webs</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#buscador" data-view="buscador">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscador
+      </a>
+      <a href="#clientes" data-view="clientes">
+        <svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Mis clientes <span class="count" id="countClientes"></span>
+      </a>
+      <a href="#favoritos" data-view="favoritos">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Favoritos <span class="count" id="countFavoritos"></span>
+      </a>
+    </nav>
+    <div class="nav-bottom">
+      <a href="#config" data-view="config">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configuración <span class="dot" id="configDot" hidden></span>
+      </a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <!-- BUSCADOR -->
+    <section class="view" id="view-buscador">
+      <div class="page-head">
+        <h1>Encuentra negocios que necesitan una web</h1>
+        <p class="muted">Datos reales de Google Maps, análisis de su web y una descripción con IA para preparar tus llamadas.</p>
+      </div>
+
+      <div class="alert warn" id="setupAlert" hidden>
+        Para buscar necesitas añadir tu clave de Google Places en <a href="#config">Configuración</a>.
+      </div>
+
+      <form class="search-card" id="searchForm" autocomplete="off">
+        <div class="field">
+          <label for="q">Tipo de negocio</label>
+          <input id="q" list="tipos" placeholder="Ej.: Restaurantes" required maxlength="100">
+          <datalist id="tipos">
+            <option>Restaurantes</option><option>Cafeterías</option><option>Bares</option><option>Peluquerías</option>
+            <option>Barberías</option><option>Centros de estética</option><option>Clínicas dentales</option><option>Fisioterapeutas</option>
+            <option>Gimnasios</option><option>Inmobiliarias</option><option>Talleres mecánicos</option><option>Tiendas de ropa</option>
+            <option>Panaderías</option><option>Floristerías</option><option>Clínicas veterinarias</option><option>Abogados</option>
+            <option>Asesorías</option><option>Academias</option><option>Hoteles</option><option>Ópticas</option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="loc">Ubicación</label>
+          <input id="loc" placeholder="Ej.: Marbella" required maxlength="150">
+        </div>
+        <div class="field">
+          <label>Cantidad de negocios</label>
+          <div class="chips" id="countChips">
+            <button type="button" data-n="10">10</button>
+            <button type="button" data-n="20" class="on">20</button>
+            <button type="button" data-n="50">50</button>
+            <button type="button" data-n="100">100</button>
+            <input type="number" id="countCustom" min="1" max="500" placeholder="Otra" aria-label="Cantidad personalizada">
+          </div>
+        </div>
+        <div class="field">
+          <label for="filter">Filtro</label>
+          <select id="filter">
+            <option value="cualquiera">Cualquier negocio</option>
+            <option value="sin_web">Sin página web</option>
+            <option value="web_antigua">Con página web antigua</option>
+            <option value="poco_profesional">Con página web poco profesional</option>
+            <option value="mejorable">Sin web o con web mejorable</option>
+          </select>
+        </div>
+        <button class="btn-search" id="searchBtn" type="submit">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          BUSCAR NEGOCIOS
+        </button>
+      </form>
+
+      <div class="progress-card" id="progressCard" hidden>
+        <div class="progress-top">
+          <div><span class="spinner"></span><span id="progressMsg">Buscando…</span></div>
+          <button class="btn ghost sm" id="stopBtn" type="button">Detener</button>
+        </div>
+        <div class="bar"><div id="progressBar"></div></div>
+      </div>
+
+      <div class="summary" id="summary" hidden></div>
+
+      <div class="toolbar" id="resultsToolbar" hidden>
+        <div class="seg" id="sortSeg">
+          <button data-sort="score" class="on">Mayor oportunidad</button>
+          <button data-sort="order">Orden de Google</button>
+        </div>
+        <button class="btn ghost sm" id="saveAllBtn" type="button">Guardar todos</button>
+      </div>
+      <div class="grid" id="results"></div>
+    </section>
+
+    <!-- MIS CLIENTES -->
+    <section class="view" id="view-clientes" hidden>
+      <div class="page-head row">
+        <div>
+          <h1>Mis clientes</h1>
+          <p class="muted">Negocios guardados, su estado y tus notas.</p>
+        </div>
+        <button class="btn ghost" id="exportBtn" type="button">Exportar CSV</button>
+      </div>
+      <div class="toolbar">
+        <div class="seg scroll" id="statusTabs"></div>
+        <input class="search-mini" id="clientSearch" placeholder="Buscar por nombre, ciudad…">
+      </div>
+      <div class="grid" id="clientsList"></div>
+    </section>
+
+    <!-- FAVORITOS -->
+    <section class="view" id="view-favoritos" hidden>
+      <div class="page-head">
+        <h1>Favoritos</h1>
+        <p class="muted">Los negocios que has marcado con estrella.</p>
+      </div>
+      <div class="grid" id="favList"></div>
+    </section>
+
+    <!-- CONFIGURACIÓN -->
+    <section class="view" id="view-config" hidden>
+      <div class="page-head">
+        <h1>Configuración</h1>
+        <p class="muted">Las claves se guardan solo en el servidor de esta aplicación. El navegador nunca recibe las claves completas.</p>
+      </div>
+      <form class="panel" id="configForm" autocomplete="off">
+        <h2>Google Places API <span class="badge" id="gStatus"></span></h2>
+        <p class="muted small">Se usa para encontrar negocios reales. En <a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener">Google Cloud</a> activa <b>Places API (New)</b>, la facturación, y crea una clave en "Credenciales".</p>
+        <div class="field">
+          <label for="gKey">Clave de Google</label>
+          <div class="inline">
+            <input id="gKey" type="password" placeholder="Pega aquí tu clave (déjalo vacío para no cambiarla)">
+            <button type="button" class="btn ghost sm" data-clear="google">Borrar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="maxReq">Máximo de consultas a Google por búsqueda</label>
+          <input id="maxReq" type="number" min="1" max="500">
+          <p class="muted small">Cada consulta devuelve hasta 20 negocios. Limita el gasto en tu cuenta de Google.</p>
+        </div>
+
+        <h2>Inteligencia artificial (Anthropic Claude) <span class="badge" id="aStatus"></span></h2>
+        <p class="muted small">Se usa para describir cada negocio y preparar las llamadas. Crea tu clave en <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.</p>
+        <div class="field">
+          <label for="aKey">Clave de Anthropic</label>
+          <div class="inline">
+            <input id="aKey" type="password" placeholder="Pega aquí tu clave (déjalo vacío para no cambiarla)">
+            <button type="button" class="btn ghost sm" data-clear="anthropic">Borrar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="model">Modelo</label>
+          <input id="model" placeholder="claude-opus-5-5">
+        </div>
+
+        <h2>Tus datos para las llamadas</h2>
+        <div class="two">
+          <div class="field">
+            <label for="userName">Tu nombre</label>
+            <input id="userName" placeholder="Ej.: Ana">
+          </div>
+          <div class="field">
+            <label for="userService">Qué ofreces</label>
+            <input id="userService" placeholder="diseño y creación de páginas web">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Guardar</button>
+          <button class="btn ghost" type="button" id="testBtn">Probar conexión</button>
+        </div>
+        <div id="testResult"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal llamada -->
+  <div class="modal" id="callModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+      <div class="modal-head">
+        <div>
+          <small class="muted">Preparar llamada</small>
+          <h2 id="callTitle"></h2>
+        </div>
+        <button class="icon-btn" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="callBody"></div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="regenBtn" type="button">Generar de nuevo</button>
+        <button class="btn primary" id="copyBtn" type="button">Copiar guion</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
